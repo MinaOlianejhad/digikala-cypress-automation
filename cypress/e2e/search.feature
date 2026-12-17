@@ -54,3 +54,10 @@ Feature: Digikala Product Search
         And I type "کتاب" in the search input
         And I click on the clear search button
         Then The search suggestions should not exist
+
+    Scenario: Navigate to search results page
+        Given I open Digikala homepage
+        When I click on the search container
+        And I type "سنجاب" in the search input
+        And I press Enter
+        Then I should be redirected to the search results page
