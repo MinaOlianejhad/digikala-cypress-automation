@@ -13,6 +13,7 @@ module.exports = defineConfig({
   viewportHeight: 800,
 
   e2e: {
+    baseUrl: "https://www.digikala.com",
     specPattern: "**/*.feature",
 
     async setupNodeEvents(on, config) {

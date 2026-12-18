@@ -21,6 +21,15 @@ When("I click on the clear search button", () => {
   cy.get('[data-cro-id="searchbox-click"] [name="nav-close"]').click()
 })
 
+When("I select a search suggestion",() => {
+  cy.get('a[data-suggestion]').should("have.length.at.least",1).first()
+  .then(($suggestion) => {
+    const selectedUrl = $suggestion.attr("href")
+    cy.wrap(selectedUrl).as("selectedUrl")
+    cy.wrap($suggestion).click()
+  })
+})
+
 Then("I should see a search box field", () => {
   cy.get('[data-cro-id="searchbox-click"]').should("have.length.at.least",1);
 });
@@ -67,5 +76,14 @@ Then("I should be redirected to the search results page", () => {
       expect(currentUrl.pathname).to.include("/search/")
       expect(currentUrl.searchParams.get("q")).to.equal(val)
     })
+  })
+})
+
+Then("I should be redirected to the selected suggestion page", () => {
+  cy.get("@selectedUrl").then((selectedUrl) => {
+
+    const expectedUrl = new URL(selectedUrl, Cypress.config("baseUrl"))
+    cy.location("pathname").should("equal", expectedUrl.pathname)
+    cy.location("search").should("equal", expectedUrl.search)
   })
 })

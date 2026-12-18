@@ -61,3 +61,10 @@ Feature: Digikala Product Search
         And I type "سنجاب" in the search input
         And I press Enter
         Then I should be redirected to the search results page
+
+    Scenario: Select a search suggestion
+        Given I open Digikala homepage
+        When I click on the search container
+        And I type "کتاب" in the search input
+        And I select a search suggestion
+        Then I should be redirected to the selected suggestion page
