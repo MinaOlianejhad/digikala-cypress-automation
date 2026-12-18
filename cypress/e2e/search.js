@@ -14,6 +14,7 @@ When("I type {string} in the search input", (searchItem) => {
 
 When("I press Enter", () => {
   cy.get('[placeholder="جستجو در همه کالاها"]').invoke("val").as("expectedValue")
+  cy.url().as("currentURL")
   cy.get('[placeholder="جستجو در همه کالاها"]').type("{enter}")
 })
 
@@ -60,6 +61,10 @@ Then("The search input should be empty", () => {
   .should('have.value', '')
 })
 
+Then("The clear search button should be visible", () => {
+  cy.get('[data-cro-id="searchbox-click"] [name="nav-close"]').should("be.visible")
+})
+
 Then("The clear search button should not be exist", () => {
   cy.get('[data-cro-id="searchbox-click"] [name="nav-close"]').should("not.exist")
 })
@@ -85,5 +90,12 @@ Then("I should be redirected to the selected suggestion page", () => {
     const expectedUrl = new URL(selectedUrl, Cypress.config("baseUrl"))
     cy.location("pathname").should("equal", expectedUrl.pathname)
     cy.location("search").should("equal", expectedUrl.search)
+  })
+})
+
+Then("The current page URL should remain unchanged",() => {
+  cy.get("@currentURL").then((url) => {
+    cy.url().should("equal", url)
+    console.log(url)
   })
 })

@@ -36,6 +36,12 @@ Feature: Digikala Product Search
         And I click on the clear search button
         Then The search input should be empty
 
+    Scenario: Display clear search button when input has value
+        Given I open Digikala homepage
+        When I click on the search container
+        And I type "کتاب" in the search input
+        Then The clear search button should be visible
+
     Scenario: delete clear button when search input is empty
         Given I open Digikala homepage
         When I click on the search container
@@ -68,3 +74,9 @@ Feature: Digikala Product Search
         And I type "کتاب" in the search input
         And I select a search suggestion
         Then I should be redirected to the selected suggestion page
+
+    Scenario: Prevent search with empty input
+        Given I open Digikala homepage
+        When I click on the search container
+        And I press Enter
+        Then The current page URL should remain unchanged
